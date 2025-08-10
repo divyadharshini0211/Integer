@@ -1,0 +1,26 @@
+import java.math.BigInteger;
+import java.util.Scanner;
+
+public class FactorialDigitSum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        sc.close();
+
+        BigInteger factorial = BigInteger.ONE;
+
+        
+        for (int i = 2; i <= N; i++) {
+            factorial = factorial.multiply(BigInteger.valueOf(i));
+        }
+
+    
+        String factStr = factorial.toString();
+        int digitSum = 0;
+        for (char ch : factStr.toCharArray()) {
+            digitSum += ch - '0';
+        }
+
+        System.out.println(digitSum);
+    }
+}
